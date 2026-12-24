@@ -1,16 +1,15 @@
-name: Talos-1.13
+name: Alpine-3.25
 on:
   workflow_dispatch:
   push:
     branches: [master]
-    paths: ['talos-1.13.pkrvars.hcl']
+    paths: ['alpine-3.25.pkrvars.hcl']
 jobs:
   build:
     uses: ./.github/workflows/packer.yml
     with:
-      name: talos-1.13
-      vm_id: 1024
-      test: false
+      name: alpine-3.25
+      vm_id: 1028
     secrets:
       netbird_setup_key: ${{ secrets.NETBIRD_SETUP_KEY }}
       proxmox_host: ${{ secrets.proxmox_host }}
